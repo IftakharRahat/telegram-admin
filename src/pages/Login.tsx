@@ -48,7 +48,7 @@ export default function Login({ onLogin }: LoginProps) {
         <div className="login-container">
             <div className="login-card">
                 <h1>💬 Chat Admin</h1>
-                <p>{isRegistering ? 'Create your admin account' : 'Sign in to your account'}</p>
+                <p>Sign in to your account</p>
 
                 {error && (
                     <div style={{
@@ -64,20 +64,6 @@ export default function Login({ onLogin }: LoginProps) {
                 )}
 
                 <form onSubmit={handleSubmit}>
-                    {isRegistering && (
-                        <div className="form-group">
-                            <label className="form-label">Name</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                placeholder="Your name"
-                                required
-                            />
-                        </div>
-                    )}
-
                     <div className="form-group">
                         <label className="form-label">Email</label>
                         <input
@@ -108,25 +94,9 @@ export default function Login({ onLogin }: LoginProps) {
                         style={{ width: '100%', marginTop: '1rem' }}
                         disabled={isLoading}
                     >
-                        {isLoading ? 'Please wait...' : (isRegistering ? 'Create Account' : 'Sign In')}
+                        {isLoading ? 'Please wait...' : 'Sign In'}
                     </button>
                 </form>
-
-                <div style={{ marginTop: '1.5rem', textAlign: 'center' }}>
-                    <button
-                        type="button"
-                        onClick={() => setIsRegistering(!isRegistering)}
-                        style={{
-                            background: 'none',
-                            border: 'none',
-                            color: 'var(--primary)',
-                            cursor: 'pointer',
-                            fontSize: '0.875rem'
-                        }}
-                    >
-                        {isRegistering ? 'Already have an account? Sign in' : 'First time? Create an account'}
-                    </button>
-                </div>
             </div>
         </div>
     );
